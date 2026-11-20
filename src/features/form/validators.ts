@@ -57,6 +57,8 @@ export const email =
 
     if (typeof value !== 'string') return msg;
 
+    if (value.trim() === '') return true; // Let empty strings pass; use `required` to enforce presence
+
     return EMAIL_RE.test(value.trim()) || msg;
   };
 

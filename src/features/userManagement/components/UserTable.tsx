@@ -56,8 +56,8 @@ function UserTable() {
       {
         id: 'createdAt',
         header: 'Created At',
-        accessorFn: (row) => new Date(row.createdAt + 'Z'), // Ensure it's treated as UTC
-        filterVariant: 'date-range',
+        accessorFn: (row) => new Date(row.createdAt),
+        filterVariant: 'datetime-range',
         enableColumnFilterModes: false,
 
         Cell: ({ cell }) =>

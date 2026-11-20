@@ -29,6 +29,9 @@ interface FormProps<
     methods: UseFormReturn<TFormValues, TContext, TTransformedValues>,
   ) => React.ReactNode;
 
+  submitButtonText?: string;
+  cancelButtonText?: string;
+
   slotProps?: {
     form?: React.HTMLAttributes<HTMLFormElement>;
     submitButton?: ButtonProps;
@@ -45,6 +48,8 @@ function Form<
   children,
   formMethods,
   onSubmit = () => {},
+  submitButtonText = 'Submit',
+  cancelButtonText = 'Cancel',
   onError,
   onCancel,
   hideActions,
@@ -60,12 +65,12 @@ function Form<
 
   const defaultRenderActions = (
     <div className="tw:flex tw:justify-end tw:gap-2">
-      <Button type="submit" {...slotProps?.submitButton}>
-        Submit
+      <Button type="button" onClick={handleReset} {...slotProps?.cancelButton}>
+        {cancelButtonText}
       </Button>
 
-      <Button type="button" onClick={handleReset} {...slotProps?.cancelButton}>
-        Cancel
+      <Button type="submit" {...slotProps?.submitButton}>
+        {submitButtonText}
       </Button>
     </div>
   );

@@ -66,7 +66,9 @@ export const usStates = [
   { name: 'WYOMING', abbreviation: 'WY' },
 ];
 
-export const STATES = {
+type State = Record<string, string>;
+
+export const STATES: State = {
   AL: 'ALABAMA',
   AK: 'ALASKA',
   AZ: 'ARIZONA',
@@ -75,8 +77,8 @@ export const STATES = {
   CO: 'COLORADO',
   CT: 'CONNECTICUT',
   DE: 'DELAWARE',
-  DC: 'DISTRICT OF COLUMBIA',
-  FM: 'FEDERATED STATES OF MICRONESIA',
+  // DC: 'DISTRICT OF COLUMBIA',
+  // FM: 'FEDERATED STATES OF MICRONESIA',
   FL: 'FLORIDA',
   GA: 'GEORGIA',
   GU: 'GUAM',
