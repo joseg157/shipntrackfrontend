@@ -10,8 +10,10 @@ import type {
   AutocompleteProps,
   CheckboxProps,
   FormControlProps,
+  FormLabelProps,
   FormControlLabelProps,
   FormHelperTextProps,
+  FormGroupProps,
 } from '@mui/material';
 import { type DatePickerProps } from '@mui/x-date-pickers/DatePicker';
 
@@ -77,3 +79,77 @@ export type AutocompleteControllerProps<
     componentType: 'autocomplete';
     label?: React.ReactNode;
   };
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type CheckboxGroupOption = string | number | Record<string, any>;
+
+type RenderOption<TOption extends CheckboxGroupOption> = {
+  option: TOption;
+
+  /** The option's resolved value (via `getOptionValue`). */
+  optionValue: string | number;
+
+  /** The option's resolved label (via `getOptionLabel`). */
+  label: string;
+
+  /** Whether this option is currently selected. */
+  checked: boolean;
+
+  /** Call to toggle this option. */
+  toggle: () => void;
+
+  /** Index in the options array. */
+  index: number;
+
+  /** True if the whole group is disabled. */
+  disabled: boolean;
+};
+
+export type CheckboxGroupControllerProps<
+  TFieldValues extends FieldValues,
+  TName extends Path<TFieldValues>,
+  TOption extends CheckboxGroupOption,
+> = GenericControllerProps<TFieldValues, TName> & {
+  componentType: 'checkboxgroup';
+  label?: React.ReactNode;
+  options?: TOption[];
+
+  row?: boolean;
+
+  /** Get the display label for an option. Defaults to identity for primitives. */
+  getOptionLabel?: (option: TOption) => string;
+
+  /**
+   * Get the "value" of an option used for selection comparison.
+   * Defaults to the option itself (correct for primitives).
+   * For object options, return the id (or any primitive).
+   */
+  getOptionValue?: (option: TOption) => string | number;
+
+  /**
+   * Get a stable key for an option, used as the React key when rendering options.
+   * Defaults to the resolved option value.
+   */
+  getOptionKey?: (option: TOption) => string;
+
+  /**
+   * Optional: map a stored form value back to an option object.
+   * Needed only when `options` are objects AND you want to pass objects
+   * to custom rendering; otherwise the component works from `getOptionValue`.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  isOptionEqualToValue?: (option: TOption, value: any) => boolean;
+
+  /**
+   * Custom rendering
+   */
+  renderOption?: (args: RenderOption<TOption>) => React.ReactNode;
+
+  slotProps?: {
+    formControlProps?: FormControlProps;
+    formLabelProps?: FormLabelProps;
+    formGroupProps?: FormGroupProps;
+    formHelperTextProps?: FormHelperTextProps;
+    formControlLabelProps?: FormControlLabelProps;
+  };
+};

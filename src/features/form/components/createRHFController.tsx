@@ -5,11 +5,14 @@ import {
   DatePickerController,
   CheckboxController,
   AutocompleteController,
+  CheckboxGroupController,
 } from './inputs';
 import type {
   TextFieldControllerProps,
   DatePickerControllerProps,
   CheckboxControllerProps,
+  CheckboxGroupOption,
+  CheckboxGroupControllerProps,
   AutocompleteControllerProps,
 } from '../input.types';
 
@@ -18,6 +21,7 @@ const createRHFController = <TFieldValues extends FieldValues>() => {
     | TextFieldControllerProps<TFieldValues, TName>
     | DatePickerControllerProps<TFieldValues, TName>
     | CheckboxControllerProps<TFieldValues, TName>
+    | CheckboxGroupControllerProps<TFieldValues, TName, CheckboxGroupOption>
     | AutocompleteControllerProps<TFieldValues, TName, unknown, boolean, boolean, boolean>;
 
   function RHFController<TName extends Path<TFieldValues>>(
@@ -30,6 +34,10 @@ const createRHFController = <TFieldValues extends FieldValues>() => {
 
   function RHFController<TName extends Path<TFieldValues>>(
     props: CheckboxControllerProps<TFieldValues, TName>,
+  ): React.JSX.Element;
+
+  function RHFController<TName extends Path<TFieldValues>, TOption extends CheckboxGroupOption>(
+    props: CheckboxGroupControllerProps<TFieldValues, TName, TOption>,
   ): React.JSX.Element;
 
   function RHFController<
@@ -57,6 +65,8 @@ const createRHFController = <TFieldValues extends FieldValues>() => {
         return <DatePickerController {...props} />;
       case 'checkbox':
         return <CheckboxController {...props} />;
+      case 'checkboxgroup':
+        return <CheckboxGroupController {...props} />;
       case 'autocomplete':
         return <AutocompleteController {...props} />;
       default:
