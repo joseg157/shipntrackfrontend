@@ -6,7 +6,7 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 
 import { createRHFController, validators } from '@features/form';
 
-import type { CreateGroundShipmentInput } from '../interfaces/groundShipment.types';
+import type { CreateGroundShipmentInput } from '../types/groundShipment.types';
 
 const RHFController = createRHFController<CreateGroundShipmentInput>();
 

@@ -2,7 +2,7 @@ import type {
   PartyAddress,
   CreateGroundShipmentInput,
   ShipmentDetails,
-} from './interfaces/groundShipment.types';
+} from './types/groundShipment.types';
 
 // const ActiveNavTab = {
 //   DETAILS: 'details',

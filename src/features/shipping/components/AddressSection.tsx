@@ -1,7 +1,7 @@
 import { createRHFController, validators, useFormContext, useWatch } from '@features/form';
 import { STATES } from '@utils/constants';
-import type { CreateGroundShipmentInput } from '../interfaces/groundShipment.types';
-import SectionCard from './SectionCard';
+import type { CreateGroundShipmentInput } from '../types/groundShipment.types';
+import SectionCard from '@components/SectionCard';
 
 interface AddressSectionProps {
   title: string;

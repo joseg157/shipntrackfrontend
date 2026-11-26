@@ -34,8 +34,8 @@ import {
 } from '@features/form';
 
 import { REFERENCE_PARTIES, REFERENCE_PARTY_LABELS } from '../constants';
-import type { CreateGroundShipmentInput } from '../interfaces/groundShipment.types';
-import SectionCard from './SectionCard';
+import type { CreateGroundShipmentInput } from '../types/groundShipment.types';
+import SectionCard from '@components/SectionCard';
 
 type ReferenceParty = (typeof REFERENCE_PARTIES)[number];
 type ReferencesViewMode = 'cards' | 'table';

@@ -13,8 +13,8 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 import { Form, createRHFController, useForm } from '@features/form';
 
-import type { CreateGroundShipmentInput } from '../interfaces/groundShipment.types';
-import SectionCard from './SectionCard';
+import type { CreateGroundShipmentInput } from '../types/groundShipment.types';
+import SectionCard from '@components/SectionCard';
 import PackageSection from './PackageSection';
 import GroundShipmentHeading from './GroundShipmentHeading';
 import AddressSection from './AddressSection';
