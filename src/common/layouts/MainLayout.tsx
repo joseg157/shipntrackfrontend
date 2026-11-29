@@ -6,11 +6,14 @@ import useLocalStorage from '@hooks/useLocalStorage';
 
 import PeopleOutlinedIcon from '@mui/icons-material/PeopleOutlined';
 import { FaHome } from 'react-icons/fa'; // Example import for icons
+import { FaUsersGear } from 'react-icons/fa6';
+import { BsTruck } from 'react-icons/bs';
 
 const navigationItems: NavigationItems = [
   { title: 'Home', path: '/', icon: <FaHome /> },
-  { title: 'User Management', path: '/users', icon: <PeopleOutlinedIcon /> },
-  { title: 'Ground Shipments', path: '/ground-shipments' },
+  { title: 'Users', path: '/users', icon: <PeopleOutlinedIcon /> },
+  { title: 'Ground Shipments', path: '/ground-shipments', icon: <BsTruck /> },
+  { title: 'Customers', path: '/customers', icon: <FaUsersGear /> },
   // {
   //   title: 'Shipments',
   //   children: [

@@ -8,6 +8,8 @@ import { RequireAuth, LoginAuth } from '@features/auth';
 const MainLayout = lazy(() => import('@layouts/MainLayout'));
 const Home = lazy(() => import('@pages/Home'));
 const Users = lazy(() => import('@pages/Users'));
+const Customers = lazy(() => import('@pages/Customers'));
+const CustomerDetails = lazy(() => import('@pages/CustomerDetails'));
 const GroundShipment = lazy(() => import('@pages/GroundShipment'));
 import NotFound from '@pages/NotFound';
 
@@ -23,6 +25,14 @@ const protectedRoutes: RouteObject[] = [
   {
     path: '/users',
     element: <Users />,
+  },
+  {
+    path: '/customers',
+    element: <Customers />,
+  },
+  {
+    path: '/customers/:id',
+    element: <CustomerDetails />,
   },
   {
     path: '/ground-shipments',

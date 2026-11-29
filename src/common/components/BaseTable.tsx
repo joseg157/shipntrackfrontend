@@ -8,7 +8,7 @@ import {
 
 interface BaseTableProps<T extends MRT_RowData> {
   table: MRT_TableInstance<T>;
-  actions?: React.ReactNode;
+  actions?: React.ReactNode | ((table: MRT_TableInstance<T>) => React.ReactNode);
 }
 
 function BaseTable<T extends MRT_RowData>({ table, actions }: BaseTableProps<T>) {
@@ -21,7 +21,11 @@ function BaseTable<T extends MRT_RowData>({ table, actions }: BaseTableProps<T>)
           <MRT_ToggleFiltersButton table={table} />
         </div>
 
-        {actions && <div className="tw:self-end">{actions}</div>}
+        {actions && (
+          <div className="tw:self-end">
+            {typeof actions === 'function' ? actions(table) : actions}
+          </div>
+        )}
       </div>
 
       <MaterialReactTable table={table} />
