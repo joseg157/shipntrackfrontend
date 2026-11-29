@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { getUsers } from '@services/userManagement.service';
+import { getUsers } from '@services/users.service';
 import { USER_MANAGEMENT__KEYS } from '@utils/queryKeys';
 
 const useGetUsers = () => {
