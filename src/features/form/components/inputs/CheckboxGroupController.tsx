@@ -22,7 +22,7 @@ export function CheckboxGroupController<
   rules,
   label,
   options,
-  row,
+  row = true,
   getOptionLabel,
   getOptionValue,
   getOptionKey,
@@ -134,7 +134,11 @@ export function CheckboxGroupController<
       onBlur={field.onBlur}
       disabled={field.disabled}
     >
-      {label && <FormLabel {...slotProps?.formLabelProps}>{label}</FormLabel>}
+      {label && (
+        <FormLabel className="tw:font-semibold" {...slotProps?.formLabelProps}>
+          {label}
+        </FormLabel>
+      )}
 
       <FormGroup {...slotProps?.formGroupProps} row={row}>
         {options?.map((opt, index) => {

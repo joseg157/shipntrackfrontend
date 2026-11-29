@@ -114,6 +114,9 @@ export type CheckboxGroupControllerProps<
   label?: React.ReactNode;
   options?: TOption[];
 
+  /** Whether to display the checkboxes in a row.
+   * @default true
+   */
   row?: boolean;
 
   /** Get the display label for an option. Defaults to identity for primitives. */
