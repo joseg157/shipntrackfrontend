@@ -37,6 +37,8 @@ interface FormProps<
     submitButton?: ButtonProps;
     cancelButton?: ButtonProps;
   };
+  isSubmitting?: boolean;
+  isRefreshing?: boolean;
 }
 
 function Form<
@@ -55,6 +57,8 @@ function Form<
   hideActions,
   renderActions,
   slotProps,
+  isSubmitting = false,
+  isRefreshing = false,
 }: FormProps<TFormValues, TContext, TTransformedValues>) {
   const { handleSubmit, reset } = formMethods;
 
@@ -63,14 +67,30 @@ function Form<
     onCancel?.();
   };
 
+  const submitButtonMessage = () => {
+    if (isRefreshing) return 'Refreshing...';
+    if (isSubmitting) return 'Submitting...';
+    return submitButtonText;
+  };
+
   const defaultRenderActions = (
     <div className="tw:flex tw:justify-end tw:gap-2">
-      <Button type="button" onClick={handleReset} {...slotProps?.cancelButton}>
+      <Button
+        type="button"
+        disabled={isSubmitting || isRefreshing}
+        onClick={isSubmitting || isRefreshing ? undefined : handleReset}
+        {...slotProps?.cancelButton}
+      >
         {cancelButtonText}
       </Button>
 
-      <Button type="submit" {...slotProps?.submitButton}>
-        {submitButtonText}
+      <Button
+        type="submit"
+        loading={isSubmitting || isRefreshing}
+        loadingPosition="start"
+        {...slotProps?.submitButton}
+      >
+        {submitButtonMessage()}
       </Button>
     </div>
   );
