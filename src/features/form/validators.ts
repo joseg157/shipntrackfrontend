@@ -2,21 +2,37 @@ import moment from 'moment';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const INTEGER_RE = /^\d+$/;
+const ZIP_CODE_RE = /^\d{5}(?:-\d{4})?$/;
+
+export const zipCode =
+  (msg = 'Invalid zip code') =>
+  (value: unknown): true | string => {
+    // Let empty values pass; use `required` to enforce presence
+    if (value === null || value === undefined) return true;
+
+    if (typeof value !== 'string') return msg;
+
+    if (value.trim() === '') return true;
+
+    return ZIP_CODE_RE.test(value.trim()) || msg;
+  };
 
 export const required =
-  (msg = 'Required') =>
-  (value: unknown): true | string => {
-    if (value === null || value === undefined) return msg;
+  (msg?: string) =>
+  (value: unknown): boolean | string => {
+    const errorMessage = msg || false;
 
-    if (typeof value === 'string') return value.trim() !== '' || msg;
+    if (value === null || value === undefined) return errorMessage;
 
-    if (Array.isArray(value)) return value.length > 0 || msg;
+    if (typeof value === 'string') return value.trim() !== '' || errorMessage;
 
-    if (moment.isMoment(value)) return value.isValid() || msg;
+    if (Array.isArray(value)) return value.length > 0 || errorMessage;
 
-    if (value instanceof Date) return !isNaN(value.getTime()) || msg;
+    if (moment.isMoment(value)) return value.isValid() || errorMessage;
 
-    if (typeof value === 'number') return !isNaN(value) || msg;
+    if (value instanceof Date) return !isNaN(value.getTime()) || errorMessage;
+
+    if (typeof value === 'number') return !isNaN(value) || errorMessage;
     // booleans & objects count as "present"; use a dedicated rule for "must be true"
     return true;
   };
@@ -56,6 +72,8 @@ export const email =
     if (value === null || value === undefined) return true;
 
     if (typeof value !== 'string') return msg;
+
+    if (value.trim() === '') return true; // Let empty strings pass; use `required` to enforce presence
 
     return EMAIL_RE.test(value.trim()) || msg;
   };

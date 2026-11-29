@@ -17,6 +17,7 @@ import BaseTable from '@components/BaseTable';
 
 import type { User } from '../user.types';
 import useGetUsers from '../services/useGetUsers';
+import { formatDateTimeOffset } from '@utils/converters';
 
 function UserTable() {
   const navigate = useNavigate();
@@ -56,15 +57,11 @@ function UserTable() {
       {
         id: 'createdAt',
         header: 'Created At',
-        accessorFn: (row) => new Date(row.createdAt + 'Z'), // Ensure it's treated as UTC
-        filterVariant: 'date-range',
+        accessorFn: (row) => new Date(row.createdAt),
+        filterVariant: 'datetime-range',
         enableColumnFilterModes: false,
 
-        Cell: ({ cell }) =>
-          cell.getValue<Date>()?.toLocaleString('en-US', {
-            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-            timeZoneName: 'short',
-          }),
+        Cell: ({ cell }) => formatDateTimeOffset(cell.getValue<Date>()),
       },
     ],
     [],

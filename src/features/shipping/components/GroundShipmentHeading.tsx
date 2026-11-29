@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import IconButton from '@mui/material/IconButton';
 import { createRHFController, useFormContext, useWatch, validators } from '@features/form';
-import type { GroundShipmentFormData } from '../interfaces/groundShipment.types';
+import type { GroundShipmentFormData } from '../types/groundShipment.types';
 import { HiOutlinePencilAlt } from 'react-icons/hi';
 
 const RHFController = createRHFController<GroundShipmentFormData>();

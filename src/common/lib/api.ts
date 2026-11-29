@@ -5,6 +5,7 @@ import {
   type InternalAxiosRequestConfig,
   type AxiosInstance,
   create,
+  isAxiosError,
 } from 'axios';
 
 import { type LoginResponse, ACCESS_TOKEN_KEY } from '@features/auth';
@@ -93,5 +94,5 @@ apiSetup.interceptors.response.use(
   },
 );
 
-export { api };
-export type { AxiosError, isAxiosError, InternalAxiosRequestConfig } from 'axios';
+export { api, isAxiosError };
+export type { AxiosError, InternalAxiosRequestConfig } from 'axios';

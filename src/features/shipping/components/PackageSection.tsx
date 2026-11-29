@@ -11,12 +11,9 @@ import AddIcon from '@mui/icons-material/Add';
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 
 import { useFormContext, useFieldArray } from '@features/form';
-import type {
-  CreateGroundShipmentInput,
-  NewPackageDetail,
-} from '../interfaces/groundShipment.types';
+import type { CreateGroundShipmentInput, NewPackageDetail } from '../types/groundShipment.types';
 import PackageRow from './PackageRow';
-import SectionCard from './SectionCard';
+import SectionCard from '@components/SectionCard';
 
 function PackageSection() {
   const { control } = useFormContext<CreateGroundShipmentInput>();

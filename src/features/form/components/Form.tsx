@@ -29,11 +29,16 @@ interface FormProps<
     methods: UseFormReturn<TFormValues, TContext, TTransformedValues>,
   ) => React.ReactNode;
 
+  submitButtonText?: string;
+  cancelButtonText?: string;
+
   slotProps?: {
     form?: React.HTMLAttributes<HTMLFormElement>;
     submitButton?: ButtonProps;
     cancelButton?: ButtonProps;
   };
+  isSubmitting?: boolean;
+  isRefreshing?: boolean;
 }
 
 function Form<
@@ -45,11 +50,15 @@ function Form<
   children,
   formMethods,
   onSubmit = () => {},
+  submitButtonText = 'Submit',
+  cancelButtonText = 'Cancel',
   onError,
   onCancel,
   hideActions,
   renderActions,
   slotProps,
+  isSubmitting = false,
+  isRefreshing = false,
 }: FormProps<TFormValues, TContext, TTransformedValues>) {
   const { handleSubmit, reset } = formMethods;
 
@@ -58,14 +67,30 @@ function Form<
     onCancel?.();
   };
 
+  const submitButtonMessage = () => {
+    if (isRefreshing) return 'Refreshing...';
+    if (isSubmitting) return 'Submitting...';
+    return submitButtonText;
+  };
+
   const defaultRenderActions = (
     <div className="tw:flex tw:justify-end tw:gap-2">
-      <Button type="submit" {...slotProps?.submitButton}>
-        Submit
+      <Button
+        type="button"
+        disabled={isSubmitting || isRefreshing}
+        onClick={isSubmitting || isRefreshing ? undefined : handleReset}
+        {...slotProps?.cancelButton}
+      >
+        {cancelButtonText}
       </Button>
 
-      <Button type="button" onClick={handleReset} {...slotProps?.cancelButton}>
-        Cancel
+      <Button
+        type="submit"
+        loading={isSubmitting || isRefreshing}
+        loadingPosition="start"
+        {...slotProps?.submitButton}
+      >
+        {submitButtonMessage()}
       </Button>
     </div>
   );

@@ -5,9 +5,9 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 
 import { createRHFController, validators, useFormContext, useWatch } from '@features/form';
 
-import type { CreateGroundShipmentInput } from '../interfaces/groundShipment.types';
+import type { CreateGroundShipmentInput } from '../types/groundShipment.types';
 import { SERVICE_LEVELS, SIGNATURE_TYPES } from '../constants';
-import SectionCard from './SectionCard';
+import SectionCard from '@components/SectionCard';
 
 const RHFController = createRHFController<CreateGroundShipmentInput>();
 

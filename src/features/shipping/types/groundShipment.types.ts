@@ -113,12 +113,7 @@ export interface GroundShipment {
  *  Fields excluded from the form data that are not collected from the user including array containing id such as references
  */
 type ExcludedFieldsOnFormData =
-  | 'id'
-  | 'trackingNumber'
-  | 'createdAt'
-  | 'updatedAt'
-  | 'createdBy'
-  | 'lastModifiedBy';
+  'id' | 'trackingNumber' | 'createdAt' | 'updatedAt' | 'createdBy' | 'lastModifiedBy';
 
 /**
  * Form data type (what the form collects from the user)
