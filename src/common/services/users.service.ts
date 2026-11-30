@@ -1,5 +1,5 @@
 import { api } from '@lib/api';
-import type { User } from '@features/userManagement';
+import type { User } from '@features/users';
 
 export const getUsers = () =>
   api<User[]>({

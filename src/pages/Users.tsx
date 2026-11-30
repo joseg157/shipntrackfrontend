@@ -1,7 +1,7 @@
-import { UserTable } from '@features/userManagement';
+import { UserTable } from '@features/users';
 import DocumentTitle from '@components/DocumentTitle';
 
-function UserManagement() {
+function Users() {
   return (
     <div>
       <DocumentTitle documentTitle="User Management" title="Users" />
@@ -14,4 +14,4 @@ function UserManagement() {
   );
 }
 
-export default UserManagement;
+export default Users;
