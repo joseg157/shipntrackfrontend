@@ -25,7 +25,6 @@
     "noUncheckedSideEffectImports": true,
 
     /* Absolute path support */
-    // "baseUrl": ".",
     "paths": {
       "@assets/*": ["./src/assets/*"],
       "@features/*": ["./src/features/*"],
